@@ -30,7 +30,16 @@ Capstone project · **Cloudboosta AI for Cloud (Generative AI on Bedrock)** · D
 
 > *Sparrow Lane Cycles is a fictional business from the course lab. The phone number is an Ofcom drama number and `sparrowlane.example` can't receive email.*
 
-![Sparrow Lane Cycles website with the chat assistant open](docs/website.png)
+![Sparrow Lane Cycles website](docs/website-hero.png)
+
+### See it in action (screenshots from the live site)
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/chat-ebike-and-attack.png" alt="Assistant answers an e-bike hire question, then blocks a prompt attack" width="100%"/><br/><sub><b>Answers from the shop's facts, then blocks a prompt attack</b></sub></td>
+<td width="50%" align="center"><img src="docs/chat-guardrail-demo.png" alt="Attack blocked, then an innocent question starting with 'ignore' is answered normally" width="100%"/><br/><sub><b>After tuning: the attack is still blocked, but "ignore the price…" gets a normal answer</b></sub></td>
+</tr>
+</table>
 
 ---
 
@@ -158,6 +167,16 @@ Measured from the Lambda's **CloudWatch logs** (tokens and duration), priced at 
 | Blocked message | 0 tokens, ~0.4 s | Guardrail stops it before the model runs |
 | Test period total | **< $0.01** | Cost Explorer |
 
+<details>
+<summary><b>📸 Evidence: the Lambda's CloudWatch log lines</b> (click to expand)</summary>
+<br/>
+
+![CloudWatch log events for sparrow-chat](docs/cloudwatch-logs.png)
+
+Each request writes one JSON line: `turns`, `blocked`, `stopReason`, `inputTokens`, `outputTokens`. Normal answers use ~480–515 input tokens and finish in under a second. Blocked messages show `"stopReason": "guardrail_intervened"` with **0 tokens**, so they cost nothing in AI tokens. No customer text is ever logged.
+
+</details>
+
 \* *Assumption: 30 chats a day × 3 messages = 2,700 messages a month. Guardrail checks are billed separately per text checked; at this volume that's still pennies.*
 
 > **In plain terms:** one $4 cup of coffee would pay the AI to answer about **80,000 customer questions**.
@@ -187,7 +206,7 @@ Measured from the Lambda's **CloudWatch logs** (tokens and duration), priced at 
 
 ---
 
-## ✅ Testing
+## Testing
 
 | Test | Expected | Result |
 |---|---|---|
@@ -218,7 +237,10 @@ sparrow-lane-chat/
 │   └── website-prompt.txt    # the prompt that generated the website
 └── docs/
     ├── architecture.png
-    └── website.png
+    ├── website-hero.png
+    ├── chat-ebike-and-attack.png
+    ├── chat-guardrail-demo.png
+    └── cloudwatch-logs.png
 ```
 
 ---
@@ -272,7 +294,7 @@ curl -s -X POST "https://<api-id>.execute-api.eu-west-2.amazonaws.com/chat" \
 
 ---
 
-## About me
+## 👤 About me
 
 **Emmanuel Ekwonu**, Cloud & DevOps Engineer based in Worthing, UK.
 
@@ -283,6 +305,7 @@ I spent 14 years in the Nigerian Air Force as an egress and life-saving systems 
 
 *Open to Cloud, DevOps and SRE roles. Happy to walk through this project in an interview.*
 
+---
 
 <div align="center">
 
