@@ -36,8 +36,8 @@ Capstone project · **Cloudboosta AI for Cloud (Generative AI on Bedrock)** · D
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/chat-ebike-and-attack.png" alt="Assistant answers an e-bike hire question, then blocks a prompt attack" width="100%"/><br/><sub><b>Answers from the shop's facts, then blocks a prompt attack</b></sub></td>
-<td width="50%" align="center"><img src="docs/chat-guardrail-demo.png" alt="Attack blocked, then an innocent question starting with 'ignore' is answered normally" width="100%"/><br/><sub><b>After tuning: the attack is still blocked, but "ignore the price…" gets a normal answer</b></sub></td>
+<td width="50%" align="center"><img src="chat-ebike-and-attack.png" alt="Assistant answers an e-bike hire question, then blocks a prompt attack" width="100%"/><br/><sub><b>Answers from the shop's facts, then blocks a prompt attack</b></sub></td>
+<td width="50%" align="center"><img src="chat-guardrail-demo.png" alt="Attack blocked, then an innocent question starting with 'ignore' is answered normally" width="100%"/><br/><sub><b>After tuning: the attack is still blocked, but "ignore the price…" gets a normal answer</b></sub></td>
 </tr>
 </table>
 
