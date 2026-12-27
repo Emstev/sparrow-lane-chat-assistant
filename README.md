@@ -21,6 +21,7 @@ Built as a hands-on project with **Cloudboosta Academy** (AWS, region `eu-west-2
 
 ## Architecture
 
+
 ![Architecture diagram](capstonearchitecture.png)
 
 ```mermaid
