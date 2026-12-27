@@ -30,7 +30,7 @@ Capstone project · **Cloudboosta AI for Cloud (Generative AI on Bedrock)** · D
 
 > *Sparrow Lane Cycles is a fictional business from the course lab. The phone number is an Ofcom drama number and `sparrowlane.example` can't receive email.*
 
-![Sparrow Lane Cycles website](docs/website-hero.png)
+![Sparrow Lane Cycles website](website-hero.png)
 
 ### See it in action (screenshots from the live site)
 
@@ -66,7 +66,7 @@ A simple website with a chat assistant in the bottom-right corner that:
 
 ## Architecture
 
-![Architecture diagram](docs/architecture.png)
+![Architecture diagram](architecture.png)
 
 ```mermaid
 flowchart LR
@@ -171,7 +171,7 @@ Measured from the Lambda's **CloudWatch logs** (tokens and duration), priced at 
 <summary><b>📸 Evidence: the Lambda's CloudWatch log lines</b> (click to expand)</summary>
 <br/>
 
-![CloudWatch log events for sparrow-chat](docs/cloudwatch-logs.png)
+![CloudWatch log events for sparrow-chat](cloudwatch-logs.png)
 
 Each request writes one JSON line: `turns`, `blocked`, `stopReason`, `inputTokens`, `outputTokens`. Normal answers use ~480–515 input tokens and finish in under a second. Blocked messages show `"stopReason": "guardrail_intervened"` with **0 tokens**, so they cost nothing in AI tokens. No customer text is ever logged.
 
