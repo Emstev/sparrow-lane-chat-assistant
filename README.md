@@ -53,6 +53,7 @@ flowchart LR
 | CORS preflight | `OPTIONS /chat` from the S3 site origin | `access-control-allow-origin` returns the S3 site address |
 
 ![Guardrail refusal](guardrail-refusal.png)
+
 ![CloudWatch log showing the blocked call](cloudwatch-blocked.png)
 
 ## Prerequisites
